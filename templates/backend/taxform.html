@@ -1,0 +1,162 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+        {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Tax Forms</h4>
+    </div>     
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Financial Year</th>
+                <th>Date</th>
+                <th>Signature</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for t in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ t.first_name }} {{ t.last_name }}</td>
+                <td>{{ t.email }}</td>
+                <td>{{ t.phone }}</td>
+                <td>{{ t.financial_year }}</td>
+                <td>{{ t.created_at|date:"Y-m-d" }}</td>
+                <td>
+                    {% if t.signature %}
+                        <img src="{{ t.signature.url }}" width="80" class="rounded border">
+                    {% else %}
+                        <span>No Signature</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <button class="btn btn-sm btn-info"
+                    onclick="viewTaxForm(
+                        '{{ t.first_name }} {{ t.last_name }}',
+                        '{{ t.email }}',
+                        '{{ t.phone }}',
+                        '{{ t.financial_year }}',
+                        '{{ t.created_at|date:"Y-m-d H:i" }}',
+                        '{% if t.signature %}{{ t.signature.url|escapejs }}{% endif %}',
+                        '{{ t.employer_name|escapejs }}',
+                        '{{ t.gross_income }}',
+                        '{{ t.tax_withheld }}',
+                        '{{ t.bank_name|escapejs }}'
+                    )">
+                    View
+                    </button>   
+
+
+                <a href="{% url 'customDashboard:taxform_delete' t.id %}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Delete this form?')">
+                    Delete
+                </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No Data Found</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+        </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="taxModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5>Tax Form Details</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><b>Name:</b> <span id="v_name"></span></p>
+        <p><b>Email:</b> <span id="v_email"></span></p>
+        <p><b>Phone:</b> <span id="v_phone"></span></p>
+        <p><b>Year:</b> <span id="v_year"></span></p>
+        <p><b>Date:</b> <span id="v_date"></span></p>
+
+        <hr>
+
+        <p><b>Signature:</b></p>
+        <img id="v_signature" width="200" style="display:none; border:1px solid #ccc; padding:5px;">
+        <p><b>Employer:</b> <span id="v_employer"></span></p>
+        <p><b>Gross Income:</b> <span id="v_income"></span></p>
+        <p><b>Tax Withheld:</b> <span id="v_tax"></span></p>
+
+        <hr>
+
+        <p><b>Bank:</b> <span id="v_bank"></span></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function viewTaxForm(name, email, phone, year, date, signature, employer, income, tax, bank) {
+    document.getElementById('v_name').innerText = name;
+    document.getElementById('v_email').innerText = email;
+    document.getElementById('v_phone').innerText = phone;
+    document.getElementById('v_year').innerText = year;
+    document.getElementById('v_date').innerText = date;
+
+    // 🔥 SIGNATURE PART
+    let sigImg = document.getElementById('v_signature');
+
+    if (signature) {
+        sigImg.src = signature;
+        sigImg.style.display = "block";
+    } else {
+        sigImg.style.display = "none";
+    }
+
+
+    document.getElementById('v_employer').innerText = employer;
+    document.getElementById('v_income').innerText = income;
+    document.getElementById('v_tax').innerText = tax;
+    document.getElementById('v_bank').innerText = bank;
+
+    new bootstrap.Modal(document.getElementById('taxModal')).show();
+}
+</script>
+
+{% endblock %}

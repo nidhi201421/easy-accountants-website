@@ -1,0 +1,48 @@
+{% extends "frontend/components/base.html" %}
+{% block content %}
+
+<section class="booking-sec">
+
+  <h2>Book Your Consultation</h2>
+  <p>30 min session with Easy Accounts & Advisory</p>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="phone" placeholder="Phone" required>
+
+    <label>Select Date</label>
+    <input type="date" name="date" required>
+
+    <label>Select Time</label>
+    <input type="time" name="time" required>
+
+    <textarea name="message" placeholder="Message (optional)"></textarea>
+
+    <button type="submit" class="btn btn-orange">Confirm Booking</button>
+  </form>
+
+</section>
+
+<style>
+.booking-sec{
+  max-width:600px;
+  margin:60px auto;
+  padding:40px;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  border-radius:8px;
+}
+.booking-sec input,
+.booking-sec textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:4px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Form &#8211; EasyAccountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+.tf-sec{background:#fff;padding:80px 8%;}
+.tf-wrap{max-width:880px;margin:0 auto;}
+.tf-card{background:#f5f5f5;border-radius:6px;padding:50px 46px;box-shadow:0 4px 20px rgba(0,0,0,.07);}
+.tf-stitle{font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin:26px 0 12px;border-bottom:2px solid var(--orange);padding-bottom:8px;}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.06em;}
+.fg input,.fg select,.fg textarea{padding:11px 13px;border:1.5px solid #ddd;border-radius:3px;font-family:'Open Sans',sans-serif;font-size:14px;color:var(--dark);background:#fff;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange);}
+.fg textarea{resize:vertical;min-height:100px;}
+.req{color:var(--orange);}
+.cb-row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#555;}
+.cb-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--orange);}
+.tf-sub{margin-top:28px;text-align:center;}
+.ts-btn{background:var(--orange);color:#fff;border:none;padding:15px 50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;border-radius:3px;cursor:pointer;transition:background .2s;}
+.ts-btn:hover{background:var(--orange-dk);}
+@media(max-width:640px){.tg{grid-template-columns:1fr;}.tf-card{padding:30px 20px;}}
+</style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="ph-bg" style="background-image:url('https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1200');"></div>
+    <div class="ph-content">
+      <div class="breadcrumb"><a href="../index.html">Home</a><span>&#9002;</span><span>Tax Form</span></div>
+      <h1>Income Tax Return Forms</h1>
+      <p>Complete the form below and our team will prepare your tax return.</p>
+    </div>
+  </div>
+  <section class="tf-sec">
+    <div class="tf-wrap">
+      <div style="text-align:center;margin-bottom:40px;" class="reveal">
+        <span class="sec-label">Easy Accounts &amp; Advisory</span>
+        <h2 class="sec-title">Income Tax Return Form</h2>
+        <div class="sec-divider center"></div>
+        <p style="color:#555;margin-top:14px;font-size:14.5px;max-width:640px;margin-left:auto;margin-right:auto;">Please fill in all required fields below. Our accountants will review your information and contact you within 1&#8211;2 business days to proceed with your tax return preparation.</p>
+      </div>
+      <div class="tf-card reveal">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="tf-stitle">Personal Information</div>
+          <div class="tg">
+            <div class="fg">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" required name="first_name">
+            </div>
+            <div class="fg">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" required name="last_name">
+            </div>
+            <div class="fg">
+              <label>Date of Birth <span class="req">*</span></label>
+              <input type="date" required name="dob">
+            </div>
+            <div class="fg">
+              <label>Tax File Number (TFN)</label>
+              <input type="text" name="tfn">
+            </div>
+            <div class="fg">
+              <label>Phone <span class="req">*</span></label>
+              <input type="tel" required name="phone">
+            </div>
+            <div class="fg">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" required name="email">
+            </div>
+            <div class="fg full">
+              <label>Residential Address</label>
+              <input type="text" name="address">
+            </div>
+            <div class="fg">
+              <label>Residency Status</label>
+              <select name="residency_status">
+                <option value="">Select...</option>
+                <option>Australian Resident</option>
+                <option>Foreign Resident</option>
+                <option>Working Holiday Maker</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Financial Year</label>
+              <select name="financial_year">
+                <option>2024&#8211;2025</option>
+                <option>2023&#8211;2024</option>
+                <option>2022&#8211;2023</option>
+                <option>2021&#8211;2022</option>
+              </select>
+            </div>
+          </div>
+          <div class="tf-stitle">Income Details</div>
+          <div class="tg">
+            <div class="fg"><label>Employer Name</label><input type="text" name="employer_name" ></div>
+            <div class="fg"><label>ABN (if self-employed)</label><input type="text" name="abn" ></div>
+            <div class="fg"><label>Gross Income (approx.) $</label><input type="number" name="gross_income" ></div>
+            <div class="fg"><label>Tax Withheld (approx.) $</label><input type="number" name="tax_withheld" ></div>
+            <div class="fg full"><label>Other Income Sources</label>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Rental Income"> Rental Income</label>
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Investment / Dividends"> Investment / Dividends</label>
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Centrelink / Government"> Centrelink / Government</label>
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Freelance / Contracting"> Freelance / Contracting</label>
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Crypto / Capital Gains"> Crypto / Capital Gains</label>
+                <label class="cb-row"><input type="checkbox" name="other_income_sources" value="Foreign Income"> Foreign Income</label>
+              </div>
+            </div>
+          </div>
+          <div class="tf-stitle">Deductions</div>
+          <div class="tg">
+            <div class="fg full"><label>Deduction Types Applicable</label>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Work-Related Expenses"> Work-Related Expenses</label>
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Vehicle &amp; Travel"> Vehicle &amp; Travel</label>
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Home Office"> Home Office</label>
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Self-Education"> Self-Education</label>
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Charitable Donations"> Charitable Donations</label>
+                <label class="cb-row"><input type="checkbox" name="deduction_types" value="Income Protection Insurance"> Income Protection Insurance</label>
+              </div>
+            </div>
+            <div>
+              <label>Signature</label>
+                <canvas id="signature-pad" width="400" height="200" style="border:1px solid #ccc;"></canvas>
+
+                <br>
+                <button type="button" onclick="clearSignature()">Clear</button>
+
+                <input type="hidden" name="signature_data" id="signature_data">
+            </div>
+            <div class="fg full"><label>Additional Notes / Special Circumstances</label><textarea placeholder="Please describe any special circumstances, prior year lodgements, ATO correspondence, etc."></textarea></div>
+          </div>
+          <div class="tf-stitle">Bank Details (for refund)</div>
+          <div class="tg">
+            <div class="fg"><label>Bank Name</label><input type="text" name="bank_name" ></div>
+            <div class="fg"><label>Account Name</label><input type="text" name="account_name" ></div>
+            <div class="fg"><label>BSB</label><input type="text" name="bsb" ></div>
+            <div class="fg"><label>Account Number</label><input type="text" name="account_number" ></div>
+          </div>
+          <div class="tf-sub"><button type="submit" class="ts-btn">Submit Tax Form</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+
+
+      let canvas = document.getElementById("signature-pad");
+      let ctx = canvas.getContext("2d");
+
+      let drawing = false;
+
+      canvas.addEventListener("mousedown", () => drawing = true);
+      canvas.addEventListener("mouseup", () => {
+          drawing = false;
+          ctx.beginPath();
+      });
+      canvas.addEventListener("mousemove", draw);
+
+      function draw(e) {
+          if (!drawing) return;
+
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+
+          ctx.lineTo(e.offsetX, e.offsetY);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(e.offsetX, e.offsetY);
+      }
+
+      function clearSignature() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      // Convert canvas to image before submit
+      document.querySelector("form").addEventListener("submit", function () {
+          let dataURL = canvas.toDataURL("image/png");
+          document.getElementById("signature_data").value = dataURL;
+      });
+
+  </script>
+</body>
+</html>
+{% endblock %}

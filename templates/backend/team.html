@@ -1,0 +1,179 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+
+
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+      {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Team Members</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#teamModal" onclick="addTeam()">
+          + Add Team Member
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+        <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>SN</th>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Image</th>
+                    <th>Bio</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                {% for t in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ t.name }}</td>
+                    <td>{{ t.position }}</td>
+
+                    <td>
+                    {% if t.image %}
+                        <img src="{{ t.image.url }}" width="60" class="rounded">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                    </td>
+
+                    <td>{{ t.bio|truncatechars:50 }}</td>
+
+                    <td>
+                    <button class="btn btn-sm btn-primary"
+                        onclick="editTeam(
+                        '{{ t.id }}',
+                        '{{ t.name|escapejs }}',
+                        '{{ t.position|escapejs }}',
+                        `{{ t.bio|escapejs }}`
+                        )">
+                        Edit
+                    </button>
+
+                    <a href="{% url 'customDashboard:team_delete' t.id %}"
+                        class="btn btn-sm btn-danger"
+                        onclick="return confirm('Delete this member?')">
+                        Delete
+                    </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No Team Members Found</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+
+            </div>
+        </div>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal (CREATE / UPDATE ABOUT) -->
+<div class="modal fade" id="teamModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 id="teamModalLabel">Add Team Member</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.media }}
+
+          <input type="hidden" name="team_id" id="team_id">
+
+          <div class="mb-3">
+            <label>Name</label>
+            {{ form.name }}
+          </div>
+
+          <div class="mb-3">
+            <label>Position</label>
+            {{ form.position }}
+          </div>
+
+          <div class="mb-3">
+            <label>Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label>Bio</label>
+            {{ form.bio }}
+          </div>
+
+          <div class="text-end">
+            <button type="submit" id="submitBtn" class="btn btn-success">
+              Save
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS FOR EDIT -->
+<script>
+function editTeam(id, name, position, bio) {
+    document.getElementById('team_id').value = id;
+
+    document.getElementById('id_name').value = name;
+    document.getElementById('id_position').value = position;
+    document.getElementById('id_bio').value = bio;
+
+    document.getElementById('submitBtn').innerText = "Update";
+    document.getElementById('teamModalLabel').innerText = "Update Team Member";
+
+    var modal = new bootstrap.Modal(document.getElementById('teamModal'));
+    modal.show();
+}
+
+function addTeam() {
+    document.getElementById('team_id').value = "";
+
+    document.getElementById('id_name').value = "";
+    document.getElementById('id_position').value = "";
+    document.getElementById('id_bio').value = "";
+
+    document.getElementById('submitBtn').innerText = "Save";
+    document.getElementById('teamModalLabel').innerText = "Add Team Member";
+}
+</script>
+{% endblock %}

@@ -1,0 +1,261 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyAccountants – Melbourne's Trusted Accounting Partner for Small Businesses and NDIS Provider</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+    /* ── HERO SLIDER ── */
+    .hero { position: relative; overflow: hidden; }
+    .slides { display: flex; transition: transform .75s cubic-bezier(.77,0,.18,1); }
+    .slide {
+      min-width: 100%; min-height: 92vh; position: relative;
+      display: flex; align-items: center;
+      background-size: cover; background-position: center;
+    }
+    .slide::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,10,10,.82) 40%, rgba(10,10,10,.32) 100%);
+    }
+    .s1 { background-image: url('https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1600'); }
+    .s2 { background-image: url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1600'); }
+    .s3 { background-image: url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1600'); }
+    .s4 { background-image: url('https://images.pexels.com/photos/7414099/pexels-photo-7414099.jpeg?auto=compress&cs=tinysrgb&w=1600'); }
+    .slide-inner { position: relative; z-index: 2; padding: 0 8%; max-width: 760px; }
+    .slide-inner h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 46px);
+  color: #fff;
+  text-transform: none;   /* REMOVE uppercase */
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+    .slide-inner h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  font-style: normal;  /* REMOVE italic */
+  margin-bottom: 14px;
+}
+    .slide-inner p {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+    .slide-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .sdots { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 10px; }
+    .sdot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: transparent; cursor: pointer; padding: 0; transition: .3s; }
+    .sdot.on { background: #fff; border-color: #fff; }
+    .sarr {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.4); background: rgba(0,0,0,.25);
+      color: #fff; font-size: 22px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px); transition: .2s;
+    }
+    .sarr:hover { background: var(--orange); border-color: var(--orange); }
+    .sarr-l { left: 20px; } .sarr-r { right: 20px; }
+    
+    
+
+    /* ── SERVICES ── */
+    .svc-sec { background: #f5f5f5; padding: 90px 6%; }
+    .sec-head { text-align: center; margin-bottom: 52px; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .svc-card {
+      background: #fff; border-radius: 4px; overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+      border-bottom: 3px solid transparent;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .svc-card:hover { transform: translateY(-7px); box-shadow: 0 16px 36px rgba(0,0,0,.13); border-color: var(--orange); }
+    .svc-img { height: 210px; overflow: hidden; }
+    .svc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .svc-card:hover .svc-img img { transform: scale(1.05); }
+    .svc-body { padding: 26px 22px; }
+    .svc-body h3 {
+      font-family: 'Montserrat',sans-serif; font-size: 13.5px; font-weight: 700;
+      color: var(--dark); text-transform: uppercase; letter-spacing: .05em;
+      border-left: 3px solid var(--orange); padding-left: 10px; margin-bottom: 10px;
+    }
+    .svc-body p { font-size: 13.5px; color: #555; line-height: 1.75; margin-bottom: 18px; }
+    .read-more {
+      font-family: 'Montserrat',sans-serif; font-size: 11.5px; font-weight: 700;
+      color: var(--orange); text-transform: uppercase; letter-spacing: .08em;
+      display: inline-flex; align-items: center; gap: 6px; transition: gap .2s;
+    }
+    .read-more:hover { gap: 12px; }
+
+    .svc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.svc-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.svc-desc {
+  flex-grow: 1;
+  margin-bottom: 10px;
+}
+
+.read-more {
+  margin-top: auto;
+}
+
+    /* ── FAQ ── */
+    .faq-sec { background: #f5f5f5; padding: 90px 6%; }
+    .faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 70px; align-items: start; }
+    .faq-wrap { max-width: 100%; }
+
+    .faq-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #0a19e8;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.faq-item.open .faq-body {
+  max-height: 500px;
+  padding: 0 18px 16px 18px;
+}
+
+    /* RESPONSIVE */
+    @media(max-width:1000px){
+      .about-wrap { grid-template-columns: 1fr; }
+      .about-img-col { min-height: 380px; }
+      .about-txt { padding: 50px 36px; }
+      .vision-wrap { grid-template-columns: 1fr; gap: 50px; }
+      .svc-grid { grid-template-columns: repeat(2,1fr); }
+      .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media(max-width:640px){
+      .svc-grid { grid-template-columns: 1fr; }
+      .pillar-list { grid-template-columns: 1fr; }
+      .vpillars { grid-template-columns: 1fr; }
+      .slide-inner { padding: 0 6%; }
+    }
+  </style>
+</head>
+<body>
+    
+
+
+  <!-- ══════════════ SERVICES ══════════════ -->
+  <section class="svc-sec">
+    <div class="sec-head reveal">
+      <span class="sec-label">What We Offer</span>
+      <h2 class="sec-title">Our Accounting &amp; Advisory Services</h2>
+      <div class="sec-divider center"></div>
+      <p style="margin-top:14px;font-size:15px;color:#555;max-width:580px;margin-left:auto;margin-right:auto;">Transforming Businesses Through Strategic Accounting &amp; Advisory Solutions</p>
+    </div>
+    <div class="svc-grid">
+      {% for service in services %}
+      <div class="svc-card reveal">
+        <div class="svc-img">
+          {% if service.image %}
+          <img src={{service.image.url}} alt="Accounting &amp; Taxation">
+          {% else %}
+          <p>No image available</p>
+          {% endif %}
+        </div>
+        <div class="svc-body">
+          <h3>{{service.title}}</h3>
+          <p>{{service.description|safe}}</p>
+          <a href="{% url 'service_detail' service.slug %}" class="read-more">Read More &#8594;</a>
+        </div>
+      </div>
+      {% endfor %}    
+    </div>
+  </section>
+
+    <!-- CTA -->
+    <div class="cta-strip" style="margin-top:50px;border-radius:4px;">
+      <h3>Unlock a Free Accounting &amp; Risk Evaluation</h3>
+      <a href="{% url 'booking' %}" class="btn btn-white">Book a Free Call</a>
+    </div>
+  </section>
+
+  <!-- ══════════════ FAQ ══════════════ -->
+  <section class="faq-sec">
+    <div class="faq-layout">
+      <div class="reveal">
+        <span class="sec-label">FAQs</span>
+        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <div class="sec-divider"></div>
+        <p class="sec-text">Answers to commonly asked questions. Can't find what you're looking for? Reach out to us directly.</p>
+        <a href="tel:0483905505" class="btn btn-orange" style="margin-top:10px;">&#128222; 0483 905 505</a>
+      </div>
+      <div class="faq-wrap reveal">
+        {% for faq in faqs %}
+        <div class="faq-item">
+          <button class="faq-btn">{{ faq.question }}<span class="faq-icon">+</span></button>
+          <div class="faq-body">{{ faq.answer }}</div>
+        </div>
+        {% endfor %}
+       
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SCRIPTS ══════════════ -->
+  <script>
+    // Slider
+    var cur=0, tot=4, tmr;
+    function slideTo(n){
+      cur=(n+tot)%tot;
+      document.getElementById('slides').style.transform='translateX(-'+(cur*100)+'%)';
+      document.querySelectorAll('.sdot').forEach(function(d,i){ d.classList.toggle('on',i===cur); });
+      clearInterval(tmr); tmr=setInterval(function(){ slideTo(cur+1); },5500);
+    }
+    function slideNext(){ slideTo(cur+1); }
+    function slidePrev(){ slideTo(cur-1); }
+    tmr = setInterval(function(){ slideTo(cur+1); }, 5500);
+
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.parentElement;
+    item.classList.toggle('open');
+  });
+});
+  </script>
+</body>
+</html>
+{% endblock %}

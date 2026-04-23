@@ -1,0 +1,144 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>About Features</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aboutFeatureModal" onclick="addFeature()" >
+          + Add Feature
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="table-responsive">
+        <div class="card-body">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>About Page</th>
+                <th>Text</th>
+                <th>Order</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+            {% for feature in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ feature.about.title }}</td>
+              <td>{{ feature.text }}</td>
+              <td>{{ feature.order }}</td>
+
+              <td>
+                <button class="btn btn-sm btn-primary"
+                  onclick="editFeature(
+                    '{{ feature.id }}',
+                    '{{ feature.about.id }}',
+                    '{{ feature.text|escapejs }}',
+                    '{{ feature.order }}'
+                  )">
+                  Edit
+                </button>
+
+                <a href="{% url 'customDashboard:about_feature_delete' feature.id %}"
+                  class="btn btn-sm btn-danger"
+                  onclick="return confirm('Delete this feature?')">
+                  Delete
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center">No Feature Found</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 ABOUT FEATURE MODAL (Create / Update) -->
+<div class="modal fade" id="aboutFeatureModal" tabindex="-1" aria-labelledby="aboutFeatureModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="aboutFeatureModalLabel">Add Feature</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="feature_id" id="feature_id">
+
+          <div class="mb-3">
+            <label>About Page</label>
+            {{ form.about }}
+          </div>
+
+          <div class="mb-3">
+            <label>Feature Text</label>
+            {{ form.text }}
+          </div>
+
+          <div class="mb-3">
+            <label>Order</label>
+            {{ form.order }}
+          </div>
+
+          <div class="text-end">
+            <button type="submit" id="submitBtn" class="btn btn-success">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS -->
+<script>
+function addFeature() {
+    document.getElementById('feature_id').value = "";
+    document.getElementById('id_about').value = "";
+    document.getElementById('id_text').value = "";
+    document.getElementById('id_order').value = "";
+
+    document.getElementById('submitBtn').innerText = "Save Feature";
+}
+
+function addFeature() {
+    document.getElementById('feature_id').value = "";
+    document.getElementById('id_about').value = "";
+    document.getElementById('id_text').value = "";
+    document.getElementById('id_order').value = "";
+
+    document.getElementById('submitBtn').innerText = "Save Feature";
+}
+</script>
+
+{% endblock %}

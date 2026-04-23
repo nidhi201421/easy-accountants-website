@@ -1,0 +1,121 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+      {% if messages %}
+      <div class="container mt-3">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Contact Messages</h4>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>SN</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for m in data %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ m.first_name }} {{ m.last_name }}</td>
+                  <td>{{ m.phone }}</td>
+                  <td>{{ m.email|default:"-" }}</td>
+                  <td>{{ m.message|truncatechars:50 }}</td>
+                  <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+
+                  <td>
+                    <button class="btn btn-sm btn-info"
+                      onclick="viewMessage(
+                        '{{ m.first_name }} {{ m.last_name }}',
+                        '{{ m.phone }}',
+                        '{{ m.email|default_if_none:"" }}',
+                        '{{ m.message|escapejs }}'
+                      )">
+                      View
+                    </button>
+
+                    <a href="{% url 'customDashboard:contact_delete' m.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this message?')">
+                      Delete
+                    </a>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="7" class="text-center">No Messages Found</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5>Message Details</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Name:</strong> <span id="v_name"></span></p>
+        <p><strong>Phone:</strong> <span id="v_phone"></span></p>
+        <p><strong>Email:</strong> <span id="v_email"></span></p>
+        <p><strong>Message:</strong></p>
+        <p id="v_message"></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function viewMessage(name, phone, email, message) {
+    document.getElementById('v_name').innerText = name;
+    document.getElementById('v_phone').innerText = phone;
+    document.getElementById('v_email').innerText = email || "-";
+    document.getElementById('v_message').innerText = message;
+
+    new bootstrap.Modal(document.getElementById('viewModal')).show();
+}
+</script>
+
+{% endblock %}

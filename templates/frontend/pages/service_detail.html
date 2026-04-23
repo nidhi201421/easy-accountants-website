@@ -1,0 +1,138 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ service.title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+.ph-det{background:#fff;padding:70px 8%;text-align:center;}
+.ph-det h2{font-family:'Montserrat',sans-serif;font-size:clamp(20px,3vw,34px);font-weight:700;color:var(--dark);max-width:840px;margin:0 auto 16px;line-height:1.3;}
+.ph-det p{font-size:15px;color:#555;line-height:1.8;max-width:820px;margin:0 auto 24px;}
+.dw{display:grid;grid-template-columns:1fr 1fr;}
+.dt{padding:70px 60px;display:flex;flex-direction:column;justify-content:center;}
+.di{position:relative;overflow:hidden;min-height:460px;}
+.di img{width:100%;height:100%;object-fit:cover;}
+.dw.rev .dt{order:2;} .dw.rev .di{order:1;}
+.dw-alt{background:#f5f5f5;}
+.sl{list-style:none;margin:14px 0 24px;display:flex;flex-direction:column;gap:8px;}
+.sl li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#444;line-height:1.6;}
+.sl li::before{content:'&#10003;';color:var(--orange);font-weight:700;flex-shrink:0;}
+.faq-sec{background:#f5f5f5;padding:80px 6%;}
+    /* ── FAQ ── */
+    .faq-sec { background: #f5f5f5; padding: 90px 6%; }
+    .faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 70px; align-items: start; }
+    .faq-wrap { max-width: 100%; }
+
+    .faq-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #0a19e8;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.faq-item.open .faq-body {
+  max-height: 500px;
+  padding: 0 18px 16px 18px;
+}
+@media(max-width:900px){.dw,.dw.rev{grid-template-columns:1fr;}.di{min-height:280px;}.dt{padding:46px 30px;}.dw.rev .dt,.dw.rev .di{order:unset;}}
+</style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="ph-bg" style="background-image:url('https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/487a785f-edb9-4818-aee9-d1c13a405cf3.png');"></div>
+    <div class="ph-content">
+      <div class="breadcrumb"><a href="../index.html">Home</a><span>&#9002;</span><span>Services</span><span>&#9002;</span><span>{{service.title}}</span></div>
+      <h1>{{ service.title }}</h1>
+      <p>{{ service.subtitle }}</p>
+    </div>
+  </div>
+  <section class="ph-det reveal">
+    <span class="sec-label" style="display:block;text-align:center;">Easy Accounts &amp; Advisory</span>
+    <h2>{{ service.title }}</h2>
+    <div class="sec-divider center"></div>
+    <p>{{ service.description|safe }}</p>
+    <a href="{% url 'booking' %}" class="btn btn-orange">Book Appointment</a>
+  </section>
+  <section>
+    <div class="dw">
+      <div class="dt reveal">
+        <span class="sec-label">Easy Accounts &amp; Advisory</span>
+        <h2 class="sec-title">{{ service.section1_title }}</h2>
+<p class="sec-text">{{ service.section1_description|safe }}</p>
+
+<div class="sl">
+  {{ service.section1_points|safe }}
+</div>
+        <a href="#" class="btn btn-orange">{{ service.button_text }}</a>
+      </div>
+      <div class="di"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/487a785f-edb9-4818-aee9-d1c13a405cf3.png" alt="Accounting &amp; Taxation"></div>
+    </div>
+  </section>
+  <section class="dw-alt">
+    <div class="dw rev">
+      <div class="dt reveal">
+        <span class="sec-label">Easy Accounts &amp; Advisory</span>
+        <h2 class="sec-title">{{ service.section2_title }}</h2>
+<p class="sec-text">{{ service.section2_description|safe }}</p>
+
+<div class="sl">
+  {{ service.section2_points|safe }}
+</div>
+        <a href="#" class="btn btn-orange">{{ service.button_text }}</a>
+      </div>
+      <div class="di"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/6825dafbd6d6deba2f3963d0.png" alt="Our Specialties in Tax &amp; Accounting"></div>
+    </div>
+  </section>
+  
+  <!-- ══════════════ FAQ ══════════════ -->
+  <section class="faq-sec">
+    <div class="faq-layout">
+      <div class="reveal">
+        <span class="sec-label">FAQs</span>
+        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <div class="sec-divider"></div>
+        <p class="sec-text">Answers to commonly asked questions. Can't find what you're looking for? Reach out to us directly.</p>
+        <a href="tel:0483905505" class="btn btn-orange" style="margin-top:10px;">&#128222; 0483 905 505</a>
+      </div>
+      <div class="faq-wrap reveal">
+        {% for faq in faqs %}
+        <div class="faq-item">
+          <button class="faq-btn">{{ faq.question }}<span class="faq-icon">+</span></button>
+          <div class="faq-body">{{ faq.answer }}</div>
+        </div>
+        {% endfor %}
+       
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
+{% endblock %}

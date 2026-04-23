@@ -1,0 +1,178 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us &#8211; EasyAccountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+.ct-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:580px;}
+.ct-form{background:#fff;padding:68px 52px;}
+.ct-info{background:#1a1a2e;padding:68px 46px;display:flex;flex-direction:column;gap:28px;}
+.ct-info h2{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:4px;}
+.ib h4{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+.ib p,.ib a{font-size:14px;color:rgba(255,255,255,.62);line-height:1.7;text-decoration:none;}
+.ib a:hover{color:var(--orange);}
+.htable{width:100%;}
+.htable tr td{font-size:13.5px;color:rgba(255,255,255,.62);padding:5px 0;}
+.htable tr td:last-child{text-align:right;color:rgba(255,255,255,.85);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;}
+.fg{margin-bottom:14px;display:flex;flex-direction:column;gap:5px;}
+.fg label{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.06em;}
+.fg input,.fg textarea{padding:12px 14px;border:1.5px solid #ddd;border-radius:3px;font-family:'Open Sans',sans-serif;font-size:14px;color:var(--dark);outline:none;transition:border-color .2s;}
+.fg input:focus,.fg textarea:focus{border-color:var(--orange);}
+.fg textarea{resize:vertical;min-height:130px;}
+.sub-btn{background:var(--orange);color:#fff;border:none;padding:14px 38px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;border-radius:3px;cursor:pointer;transition:background .2s;}
+.sub-btn:hover{background:var(--orange-dk);}
+.loc-sec{background:#f5f5f5;padding:80px 6%;}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.lc{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;}
+.lc:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.12);}
+.lc img{width:100%;height:180px;object-fit:cover;display:block;}
+.lc-b{padding:20px 18px;}
+.lc-b h3{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.lc-b p{font-size:13.5px;color:#555;line-height:1.6;margin-bottom:6px;}
+.lc-b a{font-size:13px;color:var(--orange);display:block;}
+.testi-sec{background:#fff;padding:80px 6%;}
+@media(max-width:900px){.ct-wrap{grid-template-columns:1fr;}.ct-form,.ct-info{padding:48px 30px;}.loc-grid{grid-template-columns:1fr 1fr;}.fr{grid-template-columns:1fr;}}
+@media(max-width:560px){.loc-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+
+  <div class="page-hero">
+    <div class="ph-bg" style="background-image:url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1200');"></div>
+    <div class="ph-content">
+      <div class="breadcrumb"><a href="../index.html">Home</a><span>&#9002;</span><span>Contact Us</span></div>
+      <h1>Contact Us</h1>
+    </div>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+
+  <div class="ct-wrap">
+    <div class="ct-form reveal">
+      <span class="sec-label">Get In Touch</span>
+      <h2 class="sec-title">Send Us a Message</h2>
+      <div class="sec-divider"></div>
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="fr">
+          <div class="fg">
+            <label>First Name *</label>
+            <input type="text" name="first_name" required>
+          </div>
+          <div class="fg">
+            <label>Last Name *</label>
+            <input type="text" name="last_name" required>
+          </div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label>Phone *</label>
+            <input type="text" name="phone" required>
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input type="email" name="email">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Message *</label>
+          <textarea name="message" required></textarea>
+        </div>
+        <button type="submit" class="sub-btn">Submit</button>
+      </form>
+    </div>
+    <div class="ct-info reveal">
+      <div>
+        <span class="sec-label">Easy Accounts &amp; Advisory</span>
+        <h2>Business Hours</h2>
+      </div>
+      <table class="htable">
+        <tr><td>Monday</td><td>9:00 AM &#8211; 5:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>9:00 AM &#8211; 5:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>9:00 AM &#8211; 5:00 PM</td></tr>
+        <tr><td>Thursday</td><td>9:00 AM &#8211; 5:00 PM</td></tr>
+        <tr><td>Friday</td><td>9:00 AM &#8211; 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td style="color:rgba(255,255,255,.35);">Closed</td></tr>
+        <tr><td>Sunday</td><td style="color:rgba(255,255,255,.35);">Closed</td></tr>
+      </table>
+      <div class="ib">
+        <h4>Main Office &#8211; Craigieburn</h4>
+        <p>41 Juscelina Dr, Craigieburn VIC 3064</p>
+        <a href="tel:0483905505">&#128222; 0483 905 505</a>
+        <a href="mailto:info@easyaccountants.com.au">&#9993; info@easyaccountants.com.au</a>
+      </div>
+      <div class="ib">
+        <h4>Coburg Office</h4>
+        <p>95 Bell St, Coburg VIC 3058</p>
+        <a href="tel:0342380802">&#128222; 03 4238 0802</a>
+      </div>
+      <div class="ib">
+        <h4>Adelaide Office</h4>
+        <p>Adelaide SA</p>
+        <a href="tel:0872820802">&#128222; 08 7282 0802</a>
+      </div>
+    </div>
+  </div>
+  <section class="loc-sec">
+    <div style="text-align:center;" class="reveal">
+      <span class="sec-label">Find Us</span>
+      <h2 class="sec-title">Our Locations</h2>
+      <div class="sec-divider center"></div>
+    </div>
+    <div class="loc-grid">
+      <div class="lc reveal">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://firebasestorage.googleapis.com/v0/b/highlevel-backend.appspot.com/o/location%2F4HiJGCtfthMv5YZYRs2v%2Fimages%2FEayd6ZfrsGGc6QfHBbys%2FChIJg4rzIDJS1moRoM6MIXVWBAU%2Fmap-HL9l4gTitK.jpg?alt=media" alt="Craigieburn">
+        <div class="lc-b"><h3>Craigieburn</h3><p>41 Jesline Dr, Craigieburn VIC 3064</p><a href="tel:0483905505">&#128222; 0483 905 505</a><a href="mailto:info@easyaccountants.com.au">&#9993; info@easyaccountants.com.au</a></div>
+      </div>
+      <div class="lc reveal">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://firebasestorage.googleapis.com/v0/b/highlevel-backend.appspot.com/o/location%2F4HiJGCtfthMv5YZYRs2v%2Fimages%2FEayd6ZfrsGGc6QfHBbys%2FChIJKcowpWeI1moRcT0EcEZFZ7E%2Fmap-a7EJ8-mJEU.jpg?alt=media" alt="Coburg">
+        <div class="lc-b"><h3>Coburg</h3><p>95 Bell St, Coburg VIC 3058</p><a href="tel:0342380802">&#128222; 03 4238 0802</a><a href="mailto:info@easyaccountants.com.au">&#9993; info@easyaccountants.com.au</a></div>
+      </div>
+      <div class="lc reveal">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://firebasestorage.googleapis.com/v0/b/highlevel-backend.appspot.com/o/location%2F4HiJGCtfthMv5YZYRs2v%2Fimages%2FEayd6ZfrsGGc6QfHBbys%2FChIJcUMGeIOusGoRXXftIvmhABU%2Fmap-BBA3Y23fwK.jpg?alt=media" alt="Adelaide">
+        <div class="lc-b"><h3>Adelaide</h3><p>Adelaide SA</p><a href="tel:0872820802">&#128222; 08 7282 0802</a><a href="mailto:info@easyaccountants.com.au">&#9993; info@easyaccountants.com.au</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="testi-sec">
+    <div class="cta-strip" style="margin-top:48px;border-radius:4px;">
+      <h3>Unlock a Free Accounting &amp; Risk Evaluation</h3>
+      <a href="{% url 'booking' %}" class="btn btn-white">Book a Free Call</a>
+    </div>
+  </section>
+
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients &#8211; EasyAccountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+.cl-sec{background:#fff;padding:80px 8%;}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:46px;}
+.ind-card{background:#f5f5f5;border-radius:4px;padding:20px 18px;border-left:4px solid var(--orange);display:flex;align-items:center;gap:12px;transition:box-shadow .3s,transform .3s;}
+.ind-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-3px);}
+.ind-card .ico{font-size:22px;flex-shrink:0;}
+.ind-card .txt{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.04em;}
+.cli-img{width:100%;max-height:480px;object-fit:contain;margin:40px auto 0;display:block;}
+.testi-sec{background:#f5f5f5;padding:80px 6%;}
+
+    .testi-grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:24px;
+}
+
+.testi-card{
+  background:#fff;
+  padding:24px;
+  border-radius:10px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  position:relative;
+  transition:0.3s;
+}
+
+.testi-card:hover{
+  transform:translateY(-6px);
+}
+
+.testi-qmark{
+  font-size:40px;
+  color:var(--orange);
+  font-weight:700;
+  line-height:1;
+}
+
+.testi-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.testi-av img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.no-avatar{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:var(--orange);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+}
+
+.testi-name{
+  font-weight:600;
+  font-family:'Montserrat';
+}
+
+.testi-stars{
+  color:#f5a623;
+  font-size:14px;
+}
+
+.testi-text{
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
+  margin-top:10px;
+}
+@media(max-width:800px){.ind-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:500px){.ind-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  
+
+  <div class="page-hero">
+    <div class="ph-bg" style="background-image:url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200');"></div>
+    <div class="ph-content">
+      <div class="breadcrumb"><a href="../index.html">Home</a><span>&#9002;</span><span>Clients</span></div>
+      <h1>Clients</h1>
+    </div>
+  </div>
+  <section class="cl-sec">
+    <div style="text-align:center;margin-bottom:42px;" class="reveal">
+      <span class="sec-label">Easy Accounts &amp; Advisory</span>
+      <h2 class="sec-title">We also Work with Clients From:</h2>
+      <div class="sec-divider center"></div>
+    </div>
+    
+      {% for industry in industries %}
+<div class="ind-card reveal">
+  <i class="{{ industry.icon }} ico"></i>
+  <span class="txt">{{ industry.name }}</span>
+</div>
+{% endfor %}
+    
+    <div style="text-align:center;" class="reveal">
+      <a href="{% url 'booking' %}" class="btn btn-orange">Book Appointment</a>
+    </div>
+    <img class="cli-img reveal" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/6816fbbe6d23d7407d4a7ed9.png" alt="Client industries">
+  </section>
+  <section class="testi-sec">
+    <div style="text-align:center;margin-bottom:50px;" class="reveal">
+      <span class="sec-label">Client Stories</span>
+      <h2 class="sec-title">Testimonials</h2>
+      <div class="sec-divider center"></div>
+    </div>
+    <div class="testi-grid">
+      {% for t in testimonials %}
+      <div class="testi-card reveal">
+        <div class="testi-qmark">&#8220;</div>
+        <div class="testi-head">
+          <div class="testi-av">
+            {% if t.image %}
+            <img src="{{ t.image.url }}" alt="{{ t.name }}">
+            {% else %}
+            {{ t.name }}
+            {% endif %}
+          </div>
+          <div>
+            <div class="testi-name">{{ t.name }}</div>
+            <div class="testi-stars">
+              {% for i in "12345" %}
+                {% if forloop.counter <= t.rating %}
+                  &#9733;
+                {% else %}
+                  &#9734;
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <p class="testi-text">{{ t.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cta-strip" style="margin-top:48px;border-radius:4px;">
+      <h3>Unlock a Free Accounting &amp; Risk Evaluation</h3>
+      <a href="{% url 'booking' %}" class="btn btn-white">Book a Free Call</a>
+    </div>
+  </section>
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
+{% endblock %}

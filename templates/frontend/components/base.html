@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyAccountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- ROOT PAGE  →  href="css/style.css"   -->
+  <!-- INNER PAGE →  href="../css/style.css" -->
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+    /* page-specific styles go here */
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       TOPBAR
+       ════════════════════════════════════════════ -->
+  <!-- <div class="topbar">
+    <div class="tb-left">
+      <span>&#128205; 41 Juscelina Dr, Craigieburn VIC 3064</span>
+      <span>&#9200; Mon–Fri: 9 AM – 5 PM</span>
+    </div>
+    <div class="tb-right">
+      <a href="mailto:info@easyaccountants.com.au">&#9993; info@easyaccountants.com.au</a>
+      <a href="tel:0483905505">&#128222; 0483 905 505</a>
+    </div>
+  </div> -->
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+       Add class="current" to the active <li>
+       ROOT:  href="index.html"  /  href="pages/about.html"
+       INNER: href="../index.html" / href="about.html"
+       ════════════════════════════════════════════ -->
+  <nav class="site-nav">
+    <a href="../index.html" class="nav-logo">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/6811b8494d0d3d47828cece4.png" alt="EasyAccountants Logo">
+    </a>
+    <ul class="nav-menu">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'industry' %}">Clients</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'tax_form' %}">Tax Form</a></li>
+      <li><a href="{% url 'booking' %}" class="nav-phone">Book Consultation</a></li>
+    </ul>
+    <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="mobile-nav">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About Us</a>
+      <a href="{% url 'services' %}">Services</a>
+      <a href="{% url 'industry' %}">Clients</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'tax_form' %}">Tax Form</a>
+      <a href="tel:0483905505" style="color:var(--primary-color)">&#128222; 0483 905 505</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       PAGE CONTENT — replace everything below
+       ════════════════════════════════════════════ -->
+  <main>
+    <!-- your page sections go here -->
+    {% block content %}
+    {% endblock %}
+  </main>
+  <!-- ════════════════════════════════════════════
+       END PAGE CONTENT
+       ════════════════════════════════════════════ -->
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-body">
+      <div class="f-logo">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/4HiJGCtfthMv5YZYRs2v/media/6811b8494d0d3d47828cece4.png" alt="EasyAccountants">
+        <p>{{ about.description|striptags|truncatewords:30 }}</p>
+      </div>
+      <div class="f-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a>Accounts &amp; Taxation</a></li>
+          <li><a>Business Consulting</a></li>
+          <li><a>NDIS Plan Management</a></li>
+          <li><a>Pro Active Tax Planning</a></li>
+          <li><a>Company Secretarial</a></li>
+          <li><a>SMSF</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'industry' %}">Clients</a></li>
+          <li><a href="{% url 'contact' %}">Contact Us</a></li>
+          <li><a href="{% url 'tax_form' %}">Tax Form</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact Us</h4>
+        <ul class="f-contact">
+          <li><span class="ic">&#9993;</span><a href="mailto:info@easyaccountants.com.au">info@easyaccountants.com.au</a></li>
+          <li><span class="ic">&#128222;</span><a href="tel:0483905505">0483 905 505</a></li>
+          <li><span class="ic">&#128205;</span><span>41 Juscelina Dr,<br>Craigieburn VIC 3064</span></li>
+          <li><span class="ic">&#9200;</span><span>Mon–Fri: 9 AM – 5 PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Easy Accounts &amp; Advisory. All rights reserved.</span>
+      <span>Technology powered by <a href="http://systree.com.au" target="_blank">systree.com.au</a></span>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS — only scroll reveal, no shared.js
+       ════════════════════════════════════════════ -->
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

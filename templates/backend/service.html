@@ -1,0 +1,230 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Services</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#serviceModal" onclick="addService()">
+          + Add Service
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>SN</th>
+                  <th>Title</th>
+                  <th>Slug</th>
+                  <th>Image</th>
+                  <th>Button</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for s in data %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ s.title }}</td>
+                  <td>{{ s.slug }}</td>
+
+                  <td>
+                    {% if s.image %}
+                      <img src="{{ s.image.url }}" width="60" class="rounded">
+                    {% else %}
+                      No Image
+                    {% endif %}
+                  </td>
+
+                  <td>{{ s.button_text }}</td>
+
+                  <td>
+                    <button class="btn btn-sm btn-primary"
+                      onclick="editService(
+                        '{{ s.id }}',
+                        '{{ s.title|escapejs }}',
+                        '{{ s.subtitle|escapejs }}',
+                        `{{ s.description|escapejs }}`,
+                        '{{ s.button_text|escapejs }}',
+                        `{{ s.section1_title|escapejs }}`,
+                        `{{ s.section1_description|escapejs }}`,
+                        `{{ s.section2_title|escapejs }}`,
+                        `{{ s.section2_description|escapejs }}`
+                      )">
+                      Edit
+                    </button>
+
+                    <a href="{% url 'customDashboard:service_delete' s.id %}"
+                      class="btn btn-sm btn-danger"
+                      onclick="return confirm('Delete this service?')">
+                      Delete
+                    </a>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="6" class="text-center">No Services Found</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 MODAL (CREATE / UPDATE SERVICE) -->
+<div class="modal fade" id="serviceModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 id="serviceModalLabel">Add Service</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.media }}
+
+          <input type="hidden" name="service_id" id="service_id">
+
+          <div class="mb-3">
+            <label>Title</label>
+            {{ form.title }}
+          </div>
+
+          <div class="mb-3">
+            <label>Subtitle</label>
+            {{ form.subtitle }}
+          </div>
+
+          <div class="mb-3">
+            <label>Description</label>
+            {{ form.description }}
+          </div>
+
+          <div class="mb-3">
+            <label>Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label>Button Text</label>
+            {{ form.button_text }}
+          </div>
+
+          <hr>
+
+          <div class="mb-3">
+            <label>Section 1 Title</label>
+            {{ form.section1_title }}
+          </div>
+
+          <div class="mb-3">
+            <label>Section 1 Description</label>
+            {{ form.section1_description }}
+          </div>
+
+          <div class="mb-3">
+            <label>Section 1 Points</label>
+            {{ form.section1_points }}
+          </div>
+
+          <hr>
+
+          <div class="mb-3">
+            <label>Section 2 Title</label>
+            {{ form.section2_title }}
+          </div>
+
+          <div class="mb-3">
+            <label>Section 2 Description</label>
+            {{ form.section2_description }}
+          </div>
+
+          <div class="mb-3">
+            <label>Section 2 Points</label>
+            {{ form.section2_points }}
+          </div>
+
+          <div class="text-end">
+            <button type="submit" id="submitBtn" class="btn btn-success">
+              Save
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS FOR EDIT -->
+<script>
+function editService(id, title, subtitle, description, button_text,
+                     s1_title, s1_desc, s2_title, s2_desc) {
+
+    document.getElementById('service_id').value = id;
+
+    document.getElementById('id_title').value = title;
+    document.getElementById('id_subtitle').value = subtitle;
+    document.getElementById('id_description').value = description;
+    document.getElementById('id_button_text').value = button_text;
+
+    document.getElementById('id_section1_title').value = s1_title;
+    document.getElementById('id_section1_description').value = s1_desc;
+
+    document.getElementById('id_section2_title').value = s2_title;
+    document.getElementById('id_section2_description').value = s2_desc;
+
+    document.getElementById('submitBtn').innerText = "Update Service";
+    document.getElementById('serviceModalLabel').innerText = "Update Service";
+
+    var modal = new bootstrap.Modal(document.getElementById('serviceModal'));
+    modal.show();
+}
+
+function addService() {
+    document.getElementById('service_id').value = "";
+
+    document.querySelectorAll('input, textarea').forEach(el => {
+        if (el.type !== 'hidden') el.value = "";
+    });
+
+    document.getElementById('submitBtn').innerText = "Save Service";
+    document.getElementById('serviceModalLabel').innerText = "Add Service";
+}
+</script>
+{% endblock %}

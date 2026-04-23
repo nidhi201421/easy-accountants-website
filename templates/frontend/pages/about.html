@@ -1,0 +1,287 @@
+{% extends "frontend/components/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us &#8211; EasyAccountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={% static "css/style.css" %}>
+  <style>
+.ab-wrap{display:grid;grid-template-columns:1fr 1fr;}
+.ab-img{position:relative;min-height:520px;overflow:hidden;}
+.ab-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.exp-badge{position:absolute;bottom:28px;left:28px;background:var(--orange);color:#fff;padding:18px 22px;display:flex;gap:14px;align-items:center;border-radius:3px;}
+.exp-badge .num{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:800;line-height:1;}
+.exp-badge .lbl{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;line-height:1.4;}
+.ab-txt{background:#fff;padding:70px 55px;display:flex;flex-direction:column;justify-content:center;}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 28px;}
+.pl-box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#fff8f4;border-left:3px solid var(--orange);}
+.pl-box .pico{color:var(--orange);font-weight:700;flex-shrink:0;}
+.pl-box .ptxt{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.04em;}
+.vis-band{background:#1a1a2e;padding:90px 8%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.vis-band p{color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.85;margin-bottom:14px;}
+.vp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.vp{border:1px solid rgba(255,255,255,.12);padding:22px 18px;border-radius:3px;transition:border-color .25s;}
+.vp:hover{border-color:var(--orange);}
+.vpt{font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;gap:8px;align-items:center;}
+.vpt::before{content:'';width:22px;height:2px;background:var(--orange);display:inline-block;flex-shrink:0;}
+.vp p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;}
+ .vision-wrap{
+  background:#1a1a2e;
+  padding:90px 8%;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.vision-img img{
+  width:100%;
+  max-width:480px;
+  height:420px;
+
+  @media(max-width:1000px){
+  .vision-wrap{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .vision-img img{
+    max-width:100%;
+    height:320px;
+    margin-top:20px;
+  }
+}
+
+@media(max-width:1000px){
+  .vision-wrap{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .vision-img img{
+    max-width:100%;
+    height:320px;
+    margin-top:20px;
+  }
+}
+  object-fit:cover;
+  border-radius:6px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  display:block;
+}
+    .vision-left p { color: rgba(255,255,255,.62); font-size: 14.5px; line-height: 1.85; margin-bottom: 16px; }
+    .vpillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .vpillar { border: 1px solid rgba(255,255,255,.12); padding: 22px 18px; border-radius: 3px; transition: border-color .25s; }
+    .vpillar:hover { border-color: var(--orange); }
+    .vpt {
+      font-family: 'Montserrat',sans-serif; font-size: 12.5px; font-weight: 700;
+      color: #fff; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .vpt::before { content: ''; width: 22px; height: 2px; background: var(--orange); display: inline-block; flex-shrink: 0; }
+    .vpillar p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.7; }
+
+.team-sec{background:#f5f5f5;padding:90px 6%;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px;}
+.tc{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);text-align:center;transition:transform .3s,box-shadow .3s;}
+.tc:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(0,0,0,.12);}
+.tc img{width:100%;height:260px;object-fit:cover;display:block;}
+.tc-body{padding:20px 16px;}
+.tc-body h3{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.tc-role{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.tc-div{width:36px;height:2px;background:var(--orange);margin:8px auto;}
+.tc-body p{font-size:13px;color:#666;margin-bottom:3px;}
+.tc-body a{font-size:13px;color:var(--orange);}
+.why-sec{background:#fff;padding:90px 6%;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;}
+.wc{background:#f5f5f5;padding:30px 26px;border-radius:4px;border-top:3px solid var(--orange);transition:box-shadow .3s,transform .3s;}
+.wc:hover{box-shadow:0 10px 28px rgba(0,0,0,.1);transform:translateY(-4px);}
+.wc .ico{font-size:32px;margin-bottom:14px;}
+.wc h3{font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.wc p{font-size:13.5px;color:#555;line-height:1.75;}
+.faq-sec{background:#f5f5f5;padding:90px 6%;}
+.faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 70px; align-items: start; }
+    .faq-wrap { max-width: 100%; }
+
+    .faq-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #0a19e8;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.faq-item.open .faq-body {
+  max-height: 500px;
+  padding: 0 18px 16px 18px;
+}
+@media(max-width:1000px){.ab-wrap,.vis-band{grid-template-columns:1fr;}.ab-img{min-height:360px;}.ab-txt{padding:50px 34px;}.team-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.pl-grid,.vp-grid,.team-grid,.why-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="ph-bg" style="background-image:url('https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1200');"></div>
+    <div class="ph-content">
+      <div class="breadcrumb"><a href="../index.html">Home</a><span>&#9002;</span><span>About Us</span></div>
+      <h1>About Us</h1>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="ab-wrap">
+      <div class="ab-img">
+        {% if about.image %}
+        <img src="{{ about.image.url }}" alt="Team at work">
+        {% else %}
+        <p>No image available</p>
+        {% endif %} 
+        <div class="exp-badge"><div class="num">{{ about.experience_years }}+</div><div class="lbl">Years of<br>Experience</div></div>
+      </div>
+      <div class="ab-txt reveal">
+        <span class="sec-label">{{ about.title }}</span>
+        <h2 class="sec-title">{{ about.subtitle }}</h2>
+        <div class="sec-divider"></div>
+        <p class="sec-text">{{ about.description|safe }}</p>
+        <div class="pl-grid">
+          {% for feature in about.features.all %}
+          <div class="pl-box"><span class="pico">&#10003;</span><span class="ptxt">{{ feature.text }}</span></div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'booking' %}" class="btn btn-orange">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+<section class="vision-wrap">
+
+  <!-- LEFT CONTENT -->
+  <div class="vision-left reveal">
+    <span class="sec-label">Our Vision</span>
+    <h2 class="sec-title white">{{ vision.title }}</h2>
+    <p>{{ vision.description|safe }}</p>
+
+    <a href="{% url 'booking' %}" class="btn btn-orange">Book Now</a>
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <div class="vision-img reveal">
+    {% if vision.image %}
+      <img src="{{ vision.image.url }}" alt="Vision Image">
+    {% endif %}
+  </div>
+
+  <!-- FEATURES BELOW / SIDE -->
+  <div class="vpillars reveal">
+    {% for feature in vision.features.all %}
+    <div class="vpillar">
+      <div class="vpt">{{ feature.text }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+</section>
+
+  <!-- TEAM -->
+  <section class="team-sec">
+    <div style="text-align:center;" class="reveal">
+      <span class="sec-label">Our Team</span>
+      <h2 class="sec-title">Meet Our Experts</h2>
+      <div class="sec-divider center"></div>
+      <p style="max-width:760px;margin:14px auto 0;font-size:15px;color:#555;line-height:1.8;">At Easy Accounts &amp; Advisory, our team of seasoned accountants brings together deep industry experience and sharp analytical thinking to deliver clear, strategic financial guidance. We&#39;re more than just number crunchers&#8212;we&#39;re trusted partners who provide tailored advice to help businesses grow, individuals build wealth, and everyone make confident, informed decisions.</p>
+    </div>
+    <div class="team-grid">
+      {% for t in team %}
+      <div class="tc reveal">
+        {% if t.image %}
+        <img src="{{ t.image.url }}" alt="{{ t.name }}">
+        {% else %}
+        <p>No image available</p>
+        {% endif %}
+        <div class="tc-body">
+          <h3>{{ t.name }}</h3><div class="tc-div"></div>
+          <div class="tc-role">{{ t.position }}</div>
+          <p>{{ t.bio }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-sec">
+    <div style="text-align:center;" class="reveal">
+      <span class="sec-label">Why Choose Us</span>
+      <h2 class="sec-title">At Easy Accounts &amp; Advisory, we go beyond numbers&#8212;we become your strategic partner in financial success.</h2>
+      <div class="sec-divider center"></div>
+    </div>
+    <div class="why-grid">
+      <div class="wc reveal"><div class="ico">&#127891;</div><h3>Deep Industry Expertise</h3><p>Over a decade of hands-on experience across accounting, taxation, and business advisory for businesses of all sizes.</p></div>
+      <div class="wc reveal"><div class="ico">&#127775;</div><h3>Personalized Solutions</h3><p>We tailor every engagement to your unique business model and goals&#8212;no cookie-cutter advice, just strategies built for you.</p></div>
+      <div class="wc reveal"><div class="ico">&#128204;</div><h3>Transparent &amp; Reliable</h3><p>We communicate clearly, deliver on our promises, and always keep you informed. No surprises&#8212;just consistent, trustworthy service.</p></div>
+      <div class="wc reveal"><div class="ico">&#128218;</div><h3>Full-Service Support</h3><p>From bookkeeping and BAS lodgements to NDIS plan management and company secretarial&#8212;we handle it all under one roof.</p></div>
+      <div class="wc reveal"><div class="ico">&#128187;</div><h3>Technology-Driven</h3><p>We leverage modern accounting software and digital tools to deliver faster, more accurate, and more efficient financial management.</p></div>
+      <div class="wc reveal"><div class="ico">&#128079;</div><h3>Trusted by Clients</h3><p>Our growing list of happy clients across Melbourne and beyond speaks to our commitment to excellence and lasting relationships.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-sec">
+    <div style="text-align:center;margin-bottom:50px;" class="reveal">
+      <span class="sec-label">FAQs</span>
+      <h2 class="sec-title">Frequently Asked Questions</h2>
+      <div class="sec-divider center"></div>
+      <p style="color:#777;margin-top:10px;">Answers To Commonly Questions</p>
+    </div>
+    <div class="faq-wrap" style="max-width:860px;margin:0 auto;">
+      {% for faq in faqs %}        
+        
+        <div class="faq-item">
+          <button class="faq-btn">{{ faq.question }}<span class="faq-icon">+</span></button>
+          <div class="faq-body">{{ faq.answer }}</div>
+        </div>
+      {% endfor %}
+        
+      
+    </div>
+  </section>
+
+  <script>
+    // Scroll reveal
+    (function(){
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      },{ threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+    })();
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+
+        document.querySelectorAll('.faq-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.parentElement;
+    item.classList.toggle('open');
+  });
+});
+  </script>
+</body>
+</html>
+{% endblock %}

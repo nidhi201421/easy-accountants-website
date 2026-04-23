@@ -1,0 +1,176 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Vision Section</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#visionModal" onclick="addVision()">
+          + Add Vision
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Title</th>
+                <th>Image</th>
+                <th>Description</th>
+                <th>Button</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for v in data %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ v.title }}</td>
+
+                <td>
+                  {% if v.image %}
+                    <img src="{{ v.image.url }}" width="70" class="rounded">
+                  {% else %}
+                    No Image
+                  {% endif %}
+                </td>
+
+                <td>{{ v.description|safe|truncatechars:50 }}</td>
+                <td>{{ v.button_text }}</td>
+
+                <td>
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editVision(
+                      '{{ v.id }}',
+                      '{{ v.title|escapejs }}',
+                      `{{ v.description|escapejs }}`,
+                      '{{ v.button_text|escapejs }}'
+                    )">
+                    Edit
+                  </button>
+
+                  <a href="{% url 'customDashboard:vision_delete' v.id %}"
+                    class="btn btn-sm btn-danger"
+                    onclick="return confirm('Delete this vision?')">
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center">No Vision Found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="visionModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 id="visionModalLabel">Add Vision</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.media }}
+
+          <input type="hidden" name="vision_id" id="vision_id">
+
+          <div class="mb-3">
+            <label>Title</label>
+            {{ form.title }}
+          </div>
+
+          <div class="mb-3">
+            <label>Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label>Description</label>
+            {{ form.description }}
+          </div>
+
+          <div class="mb-3">
+            <label>Button Text</label>
+            {{ form.button_text }}
+          </div>
+
+          <div class="text-end">
+            <button type="submit" id="submitBtn" class="btn btn-success">Save</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function editVision(id, title, description, button_text) {
+    document.getElementById('vision_id').value = id;
+    document.getElementById('id_title').value = title;
+    document.getElementById('id_button_text').value = button_text;
+
+    // CKEditor set data
+    if (window.editors && window.editors['id_description']) {
+        window.editors['id_description'].setData(description);
+    }
+
+    document.getElementById('submitBtn').innerText = "Update";
+    document.getElementById('visionModalLabel').innerText = "Update Vision";
+
+    var modal = new bootstrap.Modal(document.getElementById('visionModal'));
+    modal.show();
+}
+
+function addVision() {
+    document.getElementById('vision_id').value = "";
+    document.getElementById('id_title').value = "";
+    document.getElementById('id_button_text').value = "";
+    document.getElementById('id_image').value = "";
+
+    if (window.editors && window.editors['id_description']) {
+        window.editors['id_description'].setData('');
+    }
+
+    document.getElementById('submitBtn').innerText = "Save";
+    document.getElementById('visionModalLabel').innerText = "Add Vision";
+}
+</script>
+{% endblock %}
