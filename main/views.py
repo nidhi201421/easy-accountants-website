@@ -78,7 +78,14 @@ def contact(request):
 
     return render(request, 'frontend/pages/contact.html', {'about': about})
 
-
+def safe_decimal(value):
+    try:
+        return float(value) if value else None
+    except:
+        return None
+    
+from .utils.onedrive import upload_to_onedrive
+from .utils.pdf_generator import generate_tax_pdf
 import base64
 from django.core.files.base import ContentFile
 
@@ -88,10 +95,9 @@ def tax_form(request):
     if request.method == "POST":
 
         signature_data = request.POST.get('signature_data')
-
         signature_file = None
 
-        # 🔥 Convert base64 to image
+        # Convert base64 → image
         if signature_data:
             format, imgstr = signature_data.split(';base64,')
             ext = format.split('/')[-1]
@@ -101,8 +107,8 @@ def tax_form(request):
                 name=f"signature.{ext}"
             )
 
-        # 🔥 Save everything (your old + signature)
-        TaxForm.objects.create(
+        # ✅ SAVE OBJECT (IMPORTANT FIX)
+        obj = TaxForm.objects.create(
             first_name=request.POST.get('first_name'),
             last_name=request.POST.get('last_name'),
             dob=request.POST.get('dob'),
@@ -115,8 +121,8 @@ def tax_form(request):
 
             employer_name=request.POST.get('employer_name'),
             abn=request.POST.get('abn'),
-            gross_income=request.POST.get('gross_income'),
-            tax_withheld=request.POST.get('tax_withheld'),
+            gross_income=safe_decimal(request.POST.get('gross_income')),
+            tax_withheld=safe_decimal(request.POST.get('tax_withheld')),
 
             notes=request.POST.get('notes'),
             bank_name=request.POST.get('bank_name'),
@@ -124,14 +130,22 @@ def tax_form(request):
             bsb=request.POST.get('bsb'),
             account_number=request.POST.get('account_number'),
 
-            # ✅ NEW
             signature=signature_file
         )
+
+        # ✅ STEP 1: Generate PDF
+        pdf_path = generate_tax_pdf(obj)
+
+        # ✅ STEP 2: Upload to OneDrive
+        response = upload_to_onedrive(pdf_path, f"taxform_{obj.id}.pdf")
+
+        # ✅ STEP 3: Save OneDrive URL
+        obj.onedrive_url = response.get("webUrl", "")
+        obj.save()
 
         return redirect('tax_form')
 
     return render(request, 'frontend/pages/tax-form.html', {'about': about})
-
 
 def booking_page(request):
     about = AboutPage.objects.first()

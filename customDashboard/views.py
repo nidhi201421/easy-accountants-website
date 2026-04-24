@@ -689,3 +689,4 @@ def booking_delete(request, id):
     booking.delete()
     messages.success(request, "Booking deleted successfully")
     return redirect('customDashboard:booking_list')
+

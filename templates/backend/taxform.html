@@ -34,6 +34,7 @@
                 <th>Financial Year</th>
                 <th>Date</th>
                 <th>Signature</th>
+                <th>PDF</th>
                 <th>Action</th>
             </tr>
             </thead>
@@ -52,6 +53,16 @@
                         <img src="{{ t.signature.url }}" width="80" class="rounded border">
                     {% else %}
                         <span>No Signature</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if t.onedrive_url %}
+                        <a href="{{ t.onedrive_url }}" target="_blank" class="btn btn-sm btn-success">
+                        View PDF
+                        </a>
+                    {% else %}
+                        <span class="text-muted">Not Available</span>
                     {% endif %}
                 </td>
 
